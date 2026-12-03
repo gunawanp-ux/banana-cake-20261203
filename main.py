@@ -22,11 +22,12 @@ LINE = (
 )
 
 MAX_CHARS = 1000
+MIN_CHARS = 1
 
 
 def main():
     line = " ".join(LINE.split())
-    assert line, "entry must not be blank"
+    assert len(line) >= MIN_CHARS, "entry must be at least 1 character"
     assert "\n" not in line, "entry must be a single line"
     assert len(line) <= MAX_CHARS, (
         f"entry is {len(line)} characters, over the {MAX_CHARS} limit"
